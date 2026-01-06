@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicodemus - Help Me Rise Beyond Struggles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(102, 126, 234, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .donate-btn {
+            background: #ff6b6b;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: right 0.3s ease;
+            z-index: 999;
+            padding: 5rem 2rem 2rem;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu li {
+            margin-bottom: 2rem;
+        }
+
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        /* Hero Section with Image */
+        .hero {
+            background-color: #2c3e50;
+            background-image: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)),
+                              url('https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            animation: gradientShift 10s ease infinite;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content > * {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation-delay: 0.2s;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            animation-delay: 0.4s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+            animation-delay: 0.6s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.5);
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: white;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Story Section */
+        .story {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            z-index: 5;
+            margin-top: -1px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .story-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: justify;
+        }
+
+        .story-text p {
+            margin-bottom: 1.8rem;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .story-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            flex: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .timeline-content h3 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievements:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .achievement-card:hover:before {
+            left: 100%;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .achievement-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .achievement-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .achievement-card p {
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        /* Donation Section */
+        .donation {
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+        }
+
+        .donation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .donation-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .donation-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 50px rgba(102,126,234,0.2);
+        }
+
+        .donation-card.featured {
+            border-color: #ff6b6b;
+            transform: scale(1.05);
+        }
+
+        .donation-card.featured:hover {
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        .donation-amount {
+            font-size: 3.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin: 1.5rem 0;
+        }
+
+        .donation-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .donation-card li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .donation-card li i {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .impact-breakdown {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .impact-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .impact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-percentage {
+            font-size: 3rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            height: 350px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            padding: 2.5rem 1.5rem 1.5rem;
+            transform: translateY(30px);
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .contact-method {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .contact-method i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .contact-method h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-method a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .contact-method a:hover {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+            transform: translateY(-5px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .back-to-top:active {
+            transform: scale(0.95);
+        }
+
+        .back-to-top::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #ff6b6b);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotateBorder 3s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .back-to-top:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .back-to-top-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounceUp 2s ease infinite;
+        }
+
+        @keyframes bounceUp {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            /* Hide donate button on mobile */
+            .donate-btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: 100vh;
+                background-attachment: scroll;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                padding: 0 1rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 1rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            /* Change donation cards to 1 column layout on mobile */
+            .donation-options {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .donation-card {
+                padding: 1.5rem;
+            }
+
+            .donation-amount {
+                font-size: 2.5rem;
+            }
+
+            .donation-card h3 {
+                font-size: 1rem;
+            }
+
+            .donation-card p {
+                font-size: 0.9rem;
+            }
+
+            .donation-card li {
+                font-size: 0.85rem;
+                padding: 0.5rem 0;
+            }
+
+            .donation-card.featured {
+                transform: scale(1);
+            }
+
+            .timeline:before {
+                left: 15px;
+            }
+
+            .timeline-marker {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .impact-item {
+                padding: 1.5rem 1rem;
+            }
+
+            .impact-percentage {
+                font-size: 2.5rem;
+            }
+
+            .impact-label {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Extra small mobile devices (phones in portrait) */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+                padding: 0 0.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                padding: 0 0.5rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+                padding: 0 1rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .story {
+                padding: 4rem 1rem;
+            }
+
+            .story-text {
+                font-size: 1rem;
+            }
+
+            .donation {
+                padding: 4rem 1rem;
+            }
+
+            .donation-card {
+                padding: 1.2rem;
+            }
+
+            .donation-amount {
+                font-size: 2rem;
+            }
+
+            .donation-card h3 {
+                font-size: 0.95rem;
+            }
+
+            .donation-card li {
+                font-size: 0.8rem;
+            }
+
+            .featured-badge {
+                font-size: 0.7rem;
+                padding: 4px 35px;
+            }
+
+            /* Make gallery single column on very small phones */
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .gallery {
+                padding: 4rem 1rem;
+            }
+
+            /* Make impact grid single column on very small phones */
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .impact-item {
+                padding: 1.5rem;
+            }
+
+            .impact-percentage {
+                font-size: 2.2rem;
+            }
+
+            .impact-label {
+                font-size: 0.95rem;
+            }
+
+            .impact-breakdown {
+                padding: 2rem 1rem;
+            }
+
+            .achievements {
+                padding: 4rem 1rem;
+            }
+
+            .achievement-card {
+                padding: 1.5rem;
+            }
+
+            .achievement-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .contact {
+                padding: 4rem 1rem;
+            }
+
+            .timeline-item {
+                gap: 1rem;
+            }
+
+            .timeline-content {
+                padding: 1.5rem;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .cta-button {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .custom-amount input {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .trust-badges {
+                gap: 1.5rem !important;
+            }
+
+            .trust-badge {
+                font-size: 0.9rem !important;
+            }
+
+            .trust-badge i {
+                font-size: 1.5rem !important;
+            }
+
+            .social-links {
+                gap: 1.5rem;
+            }
+
+            .social-links a {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                NICODEMUS
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#story">My Story</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#donate">Donate</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="#donate" class="donate-btn">Donate Now</a>
+        </nav>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#story"><i class="fas fa-book"></i> My Story</a></li>
+            <li><a href="#achievements"><i class="fas fa-trophy"></i> Achievements</a></li>
+            <li><a href="#donate"><i class="fas fa-heart"></i> Donate</a></li>
+            <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Help Nicodemus Rise Beyond Struggles</h1>
+            <p>From scholarships lost to skills gained, your support can transform the future</p>
+            <a href="#donate" class="cta-button"><i class="fas fa-hand-holding-heart"></i> Support My Journey</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="story" class="story">
+        <h2 class="section-title animate-on-scroll">My Journey of Resilience</h2>
+        <p class="section-subtitle animate-on-scroll">A story of hardship, loss, and unwavering determination</p>
+        
+        <div class="story-content animate-on-scroll">
+            <div class="story-text">
+                <p>My name is <strong>Nicodemus</strong>, and education has always been my dream. In one year, I was blessed with <strong>three scholarship opportunities</strong> that could have transformed my life. However, financial constraints prevented me from redeeming any of them. The registration fees, accommodation costs, and other requirements were beyond my reach.</p>
+                
+                <p>During this struggle, I lost my beloved sister. Her passing left a void in my heart, but it also strengthened my resolve to honor her memory by succeeding against all odds.</p>
+                
+                <p>Despite these setbacks, I refused to give up. I channeled my energy into developing diverse skills and pursuing excellence in every opportunity I could access. Today, I stand as a certified professional with multiple talents, ready to make a difference.</p>
+            </div>
+            <img src="https://images.pexels.com/photos/4145153/pexels-photo-4145153.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Student studying" class="story-image animate-on-scroll">
+        </div>
+
+        <div class="timeline">
+            <h3 class="section-title animate-on-scroll" style="margin-bottom: 3rem;">Timeline of Perseverance</h3>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-marker">1</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-award"></i> Three Scholarships, One Year</h3>
+                    <p>Received three prestigious scholarship offers in a single year, but couldn't redeem any due to lack of funds for registration and associated costs.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-marker">2</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-heart-broken"></i> Personal Tragedy</h3>
+                    <p>Lost my beloved sister during this difficult period. Her memory continues to inspire me to persevere and achieve greatness.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-marker">3</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-medal"></i> Academic Recognition</h3>
+                    <p>Despite challenges, earned academic recognition for outstanding performance and dedication to learning.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-marker">4</div>
+                <div class="timeline-content">
+                    <h3><i class="fab fa-google"></i> Google Skill Acquisition Certified</h3>
+                    <p>Completed and received certification from Google Skill Acquisition program, demonstrating commitment to professional development.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-marker">5</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-rocket"></i> Diverse Skill Development</h3>
+                    <p>Acquired certifications in articulated truck trailer driving, while honing talents in music, dance, and gymnastics. Actively engaged in social impact initiatives within my community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="achievements">
+        <h2 class="section-title animate-on-scroll" style="color: white;">Skills & Achievements</h2>
+        <p class="section-subtitle animate-on-scroll" style="color: rgba(255,255,255,0.9);">Turning adversity into opportunity through dedication and hard work</p>
+        
+        <div class="achievements-grid">
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/5905857/pexels-photo-5905857.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Academic achievement" class="achievement-image">
+                <h3><i class="fas fa-graduation-cap"></i> Academic Recognition</h3>
+                <p>Outstanding academic performance and dedication to learning despite financial obstacles</p>
+            </div>
+
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Google certification" class="achievement-image">
+                <h3><i class="fab fa-google"></i> Google Certified</h3>
+                <p>Google Skill Acquisition Program certification in digital skills and professional development</p>
+            </div>
+
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Truck driving" class="achievement-image">
+                <h3><i class="fas fa-truck"></i> Professional Driver</h3>
+                <p>Certified articulated truck trailer driver, ready for professional transportation opportunities</p>
+            </div>
+
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/3971985/pexels-photo-3971985.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Music" class="achievement-image">
+                <h3><i class="fas fa-music"></i> Musical Talent</h3>
+                <p>Skilled musician with passion for creating and performing inspirational music</p>
+            </div>
+
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/3621953/pexels-photo-3621953.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Dance" class="achievement-image">
+                <h3><i class="fas fa-dance"></i> Dance & Gymnastics</h3>
+                <p>Talented dancer and gymnast, expressing creativity through movement and athletics</p>
+            </div>
+
+            <div class="achievement-card animate-on-scroll">
+                <img src="https://images.pexels.com/photos/6646951/pexels-photo-6646951.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Community" class="achievement-image">
+                <h3><i class="fas fa-hands-helping"></i> Social Impact</h3>
+                <p>Active community engagement and efforts to help others overcome similar challenges</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="donation">
+        <div class="donation-container">
+            <h2 class="section-title animate-on-scroll">Make a Difference Today</h2>
+            <p class="section-subtitle animate-on-scroll">Your donation will help me complete my education, develop my skills, and give back to my community</p>
+
+            <div class="donation-options">
+                <div class="donation-card animate-on-scroll">
+                    <h3>Basic Support</h3>
+                    <div class="donation-amount">$25</div>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Educational materials</li>
+                        <li><i class="fas fa-check-circle"></i> Online courses</li>
+                        <li><i class="fas fa-check-circle"></i> Basic necessities</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block; margin-top: 1rem;">Donate $25</a>
+                </div>
+
+                <div class="donation-card featured animate-on-scroll">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3>Growth Package</h3>
+                    <div class="donation-amount">$100</div>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Semester tuition support</li>
+                        <li><i class="fas fa-check-circle"></i> Professional training</li>
+                        <li><i class="fas fa-check-circle"></i> Skill certifications</li>
+                        <li><i class="fas fa-check-circle"></i> Transportation costs</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block; margin-top: 1rem;">Donate $100</a>
+                </div>
+
+                <div class="donation-card animate-on-scroll">
+                    <h3>Transform Lives</h3>
+                    <div class="donation-amount">$500</div>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Full semester tuition</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced certifications</li>
+                        <li><i class="fas fa-check-circle"></i> Transportation & lodging</li>
+                        <li><i class="fas fa-check-circle"></i> Community projects</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block; margin-top: 1rem;">Donate $500</a>
+                </div>
+            </div>
+
+            <div class="custom-amount animate-on-scroll" style="background: white; padding: 2.5rem; border-radius: 20px; margin-top: 2rem; box-shadow: 0 15px 40px rgba(0,0,0,0.1);">
+                <h3 style="text-align: center; margin-bottom: 1rem; color: #667eea;"><i class="fas fa-dollar-sign"></i> Or Choose Your Own Amount</h3>
+                <input type="number" placeholder="Enter custom amount ($)" min="1" style="width: 100%; padding: 1.2rem; font-size: 1.2rem; border: 2px solid #ddd; border-radius: 10px; margin: 1rem 0;">
+                <a href="#" class="cta-button" style="display: block; text-align: center; margin-top: 1rem;">Donate Custom Amount</a>
+            </div>
+
+            <div class="impact-breakdown animate-on-scroll">
+                <h3 style="text-align: center; margin-bottom: 1rem; color: #667eea; font-size: 1.8rem;"><i class="fas fa-chart-pie"></i> How Your Donation Helps</h3>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">Every contribution directly supports education, skill development, transportation, and community impact</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-percentage">45%</div>
+                        <div class="impact-label"><i class="fas fa-graduation-cap"></i> Education & Tuition</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-percentage">25%</div>
+                        <div class="impact-label"><i class="fas fa-tools"></i> Skills & Training</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-percentage">20%</div>
+                        <div class="impact-label"><i class="fas fa-bus"></i> Transportation</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-percentage">10%</div>
+                        <div class="impact-label"><i class="fas fa-heart"></i> Community Projects</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-badges animate-on-scroll" style="display: flex; justify-content: center; gap: 3rem; margin: 3rem 0; flex-wrap: wrap;">
+                <div class="trust-badge" style="display: flex; align-items: center; gap: 0.5rem; color: #666; font-size: 1.1rem;">
+                    <i class="fas fa-lock" style="font-size: 2rem; color: #667eea;"></i>
+                    <span>Secure Payment</span>
+                </div>
+                <div class="trust-badge" style="display: flex; align-items: center; gap: 0.5rem; color: #666; font-size: 1.1rem;">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: #667eea;"></i>
+                    <span>SSL Encrypted</span>
+                </div>
+                <div class="trust-badge" style="display: flex; align-items: center; gap: 0.5rem; color: #666; font-size: 1.1rem;">
+                    <i class="fas fa-credit-card" style="font-size: 2rem; color: #667eea;"></i>
+                    <span>Trusted Processor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title animate-on-scroll">Gallery & Achievements</h2>
+        <p class="section-subtitle animate-on-scroll">Visual proof of dedication, skills, and community impact</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/7944216/pexels-photo-7944216.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Academic achievement">
+                <div class="gallery-overlay">
+                    <h3><i class="fas fa-graduation-cap"></i> Academic Excellence</h3>
+                    <p>Recognition for outstanding performance</p>
+                </div>
+            </div>
+
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Google certification">
+                <div class="gallery-overlay">
+                    <h3><i class="fab fa-google"></i> Google Certified</h3>
+                    <p>Digital skills certification</p>
+                </div>
+            </div>
+
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Truck driving">
+                <div class="gallery-overlay">
+                    <h3><i class="fas fa-truck"></i> Truck Driver</h3>
+                    <p>Articulated truck trailer certified</p>
+                </div>
+            </div>
+
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/1751731/pexels-photo-1751731.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Music">
+                <div class="gallery-overlay">
+                    <h3><i class="fas fa-music"></i> Musical Talent</h3>
+                    <p>Passion for creating music</p>
+                </div>
+            </div>
+
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/3775087/pexels-photo-3775087.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dance">
+                <div class="gallery-overlay">
+                    <h3><i class="fas fa-dance"></i> Dance & Gymnastics</h3>
+                    <p>Expression through movement</p>
+                </div>
+            </div>
+
+            <div class="gallery-item animate-on-scroll">
+                <img src="https://images.pexels.com/photos/6647028/pexels-photo-6647028.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Community">
+                <div class="gallery-overlay">
+                    <h3><i class="fas fa-hands-helping"></i> Community Impact</h3>
+                    <p>Giving back through service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2 class="section-title animate-on-scroll" style="color: white;">Get In Touch</h2>
+            <p class="section-subtitle animate-on-scroll" style="color: rgba(255,255,255,0.9);">Have questions? Want to learn more? I'd love to hear from you</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method animate-on-scroll">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <a href="/cdn-cgi/l/email-protection#a6c8cfc5c9c2c3cbd3d5e6c3dec7cbd6cac388c5c9cb"><span class="__cf_email__" data-cfemail="96f8fff5f9f2f3fbe3e5d6f3eef7fbe6faf3b8f5f9fb">[email&#160;protected]</span></a>
+                </div>
+
+                <div class="contact-method animate-on-scroll">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/15551234567">+1 (555) 123-4567</a>
+                </div>
+
+                <div class="contact-method animate-on-scroll">
+                    <i class="fas fa-globe"></i>
+                    <h3>Social Media</h3>
+                    <a href="#">@nicodemus</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;" class="animate-on-scroll">
+                <a href="#donate" class="cta-button"><i class="fas fa-heart"></i> Support Nicodemus Today</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2026 Nicodemus. All rights reserved. | Built with hope and determination</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Every donation brings us closer to transforming lives through education</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <div class="back-to-top-icon">
+            <i class="fas fa-rocket"></i>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile menu functionality
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const header = document.getElementById('header');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        menuOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Back to top button visibility
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Donation button handlers
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('Donate')) {
+                    e.preventDefault();
+                    alert('Payment gateway integration:\n\n✓ Stripe\n✓ PayPal\n✓ Zelle\n✓ Cash App\n✓ Venmo\n\nContact via email or WhatsApp to arrange donation.');
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+    
+        // Back to top button functionality
+        const backToTopBtn = document.getElementById('backToTop');
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
